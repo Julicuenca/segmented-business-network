@@ -37,7 +37,7 @@ Design and implementation of a segmented network for a small business, built in 
 - WAN0 → ISP1 (fiber, primary) · WAN1 → ISP2 (copper, backup) — media diversity
 - WAN backup mode (failover) with default routes to both ISPs
 - NAT overload (PAT) + ACL
-- One LAN port per VLAN; unused LAN ports shut down
+- One LAN port per VLAN; unused LAN ports (LAN2–LAN5) shut down: they show as `down` in the topology file, although NET-EMU still lists their default subnets in the routing table
 
 **Core switch (SW1-CORE)**
 - VLAN 10 ADMIN / VLAN 20 SALES, access ports with PortFast
@@ -57,7 +57,7 @@ Design and implementation of a segmented network for a small business, built in 
 
 ## 🔐 Security measures
 - Network segmentation by department (VLANs)
-- Unused switch ports and router interfaces disabled
+- Unused switch ports and router LAN ports disabled
 - WPA2 on both wireless networks
 - Least privilege on the file server: no shell for users, private folders, per-share access lists
 - Server isolated from the internet after setup
