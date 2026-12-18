@@ -53,6 +53,7 @@ Design and implementation of a segmented network for a small business, built in 
 - 5 users **without shell access** (`/usr/sbin/nologin`) — Samba access only
 - One folder per user with `chmod 700` + `valid users` restriction per share
 - Temporary NAT adapter used only for package installation, then disabled
+- 📄 Full build steps and the sanitized `smb.conf`: [`server/`](server)
 
 ## 🔐 Security measures
 - Network segmentation by department (VLANs)
@@ -67,6 +68,8 @@ Access control tested with `smbclient`:
 - `alejandro` → `julieta`'s share: ❌ `NT_STATUS_ACCESS_DENIED` (expected)
 
 ![Access test](screenshots/08-access-test.png)
+
+Step-by-step commands for the server: [`server/README.md`](server/README.md)
 
 ## 🐞 Troubleshooting: DHCP vs. static IPs
 **Problem:** devices were set to DHCP mode, so the router assigned addresses dynamically and ignored the configured static IPs, causing an IP conflict with the access point.
@@ -94,13 +97,13 @@ More screenshots in the [`screenshots/`](screenshots) folder.
 ## 📂 Repository structure
 ```
 topology/      NET-EMU project file (JSON)
-server/        Samba configuration
+server/        Samba shares (smb.conf, no passwords) and build steps
 screenshots/   Simulation and server evidence
 ```
 
 ## ▶️ How to open the topology
 1. Go to [NET-EMU](https://network-emulator.io/simulador/index.html)
-2. Import `topology/netemu-topology.json`
+2. Import [`topology/red_2026-11-19.json`](topology/red_2026-11-19.json)
 
 ---
 👩‍💻 **Julieta Cuenca** · [LinkedIn](https://linkedin.com/in/julieta-cuenca) · [Website](https://holasoyjuli.com.ar)
