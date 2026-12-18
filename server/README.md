@@ -78,9 +78,8 @@ The temporary NAT adapter was disabled after installing packages, so the server 
 | `browseable = no` | Users don't even see the other shares listed |
 | No internet after setup | Smaller attack surface |
 
-## Lessons learned
-- The first test failed with `NT_STATUS_LOGON_FAILURE`: a mistyped password, not a configuration error. Reading the exact status code saves time.
-- `testparm` warned that weak crypto (NTLM) is allowed. Next step: the `[global]` hardening listed at the end of [`smb.conf`](smb.conf) (SMB3 only, encryption, audit logging).
+## Next step
+- `testparm` warned that weak crypto (NTLM) is still allowed for compatibility. The fix is the `[global]` hardening listed at the end of [`smb.conf`](smb.conf) (SMB3 only, encryption, audit logging).
 
 ## Evidence
 | Network config | Samba users | Folder permissions |
