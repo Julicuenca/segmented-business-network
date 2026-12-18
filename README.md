@@ -77,7 +77,7 @@ Step-by-step commands for the server: [`server/README.md`](server/README.md)
 **Lesson:** always exclude the static IP range from the DHCP pool.
 
 ## 🚀 Possible improvements
-- Enforce `server min protocol = SMB3` on Samba (disable legacy NTLM/SMB1)
+- Harden Samba as listed at the end of [`server/smb.conf`](server/smb.conf): `server min protocol = SMB3`, `smb encrypt = required` and `ntlm auth = ntlmv2-only` (SMB3 alone does not turn NTLM off)
 - WPA3 or WPA2-Enterprise (802.1X) for wireless access
 - Inter-VLAN ACLs to restrict traffic between departments
 - Centralized monitoring (e.g. Zabbix)
